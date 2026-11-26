@@ -55,11 +55,11 @@ disp(sqrt(F(new_sol(1), new_sol(2))^2 + G(new_sol(1), new_sol(2))^2));
 
 % Метод Ньютона
 
-x_old = 0.4;
-y_old = 0.5;
+%x_old = 0.4;
+%y_old = 0.5;
 
-%x_old = -0.9;
-%y_old = -0.44;
+x_old = -1000;
+y_old = 1000;
 
 for i = 1:MAX_ITERS
     x_new = x_old + det([-F(x_old,y_old), cos(x_old + y_old); -G(x_old,y_old), 2*y_old]) / det([cos(x_old + y_old) - 1.2, cos(x_old + y_old); 2*x_old, 2*y_old]);

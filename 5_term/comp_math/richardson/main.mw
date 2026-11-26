@@ -101,9 +101,11 @@ EPSILON := 1e-8:
 
 randomize(20):
 
-x_target := RandomVector(N, generator=0.0 .. 1.0, datatype=float[8]):
+x_target := RandomVector(N, generator=0.0 .. 1.0):
 
-C := RandomMatrix(N, generator=0.0 .. 1.0, datatype=float[8]):row_sums := C . Vector(N, fill=1.0, datatype=float[8]):
+C := RandomMatrix(N, generator=0.0 .. 1.0):
+
+row_sums := C . Vector(N, fill=1.0):
 C := C + DiagonalMatrix(row_sums):
 
 A := Transpose(C) . C:</Font><Font size="12" family="Times New Roman">
@@ -112,14 +114,13 @@ b := A . x_target:</Font></Text-field>
 </Input>
 </Group>
 <Group labelreference="L21" drawlabel="true" applyint="true" applyrational="true" applyexponent="false">
-<Input><Text-field prompt="&gt; " style="2D Input" size="16" family="Monospaced" layout="Normal"><Font size="16" family="Monospaced">
-lambda := map(Re, Eigenvalues(A)):
+<Input><Text-field prompt="&gt; " style="2D Input" size="16" family="Monospaced" layout="Normal"><Font size="16" family="Monospaced">lambda := map(Re, Eigenvalues(A)):
 alpha := 2 / (max(lambda) + min(lambda)):
 
 M := IdentityMatrix(N) - alpha * A:
 r := alpha * b:
 
-x_prev := Vector(N, fill=1.0, datatype=float[8]):</Font></Text-field>
+x_prev := Vector(N, fill=1.0):</Font></Text-field>
 </Input>
 </Group>
 <Group labelreference="L20" drawlabel="true" applyint="true" applyrational="true" applyexponent="false">

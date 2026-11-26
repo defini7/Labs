@@ -1,7 +1,7 @@
 clc;
 clear;
 
-N = 1000;
+N = 100;
 
 rng(20);
 
@@ -10,12 +10,9 @@ x_target = rand(N, 1);
 MAX_ITERS = 200000;
 EPSILON = 1e-8;
 
-% Полож. опр.: x' * A * x = x' * C' * C * x = (Cx)' * (Cx) = ||Cx||^2 > 0, где x ~= 0
-% Симметричность: A' = (C' * C)' = C' * C'' = C' * C = A
-
 C = rand(N);
-C = C + diag(sum(C, 2)); % SDD
-A = C' * C; % SPD
+C = C + diag(sum(C, 2));
+A = C' * C;
 
 b = A * x_target;
 
@@ -23,27 +20,38 @@ lambda = real(eig(A));
 lambda_min = min(lambda);
 lambda_max = max(lambda);
 
-alpha = 2 / (lambda_min + lambda_max);
+best_alpha = 2 / (lambda_min + lambda_max);
 
-C = eye(N) - alpha * A;
-r = alpha * b;
+alphas = sort([1.0 0.1 0.01 0.001 0.0001, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10, best_alpha]);
+iters = zeros(size(alphas));
 
-x_prev = ones(N, 1);
+for k = 1:numel(alphas)
+    alpha = alphas(k);
 
-tic;
+    M = eye(N) - alpha * A;
+    r = alpha * b;
 
-for i = 1:MAX_ITERS
-  x_new = C * x_prev + r;
+    x_prev = ones(N, 1);
+    x_new = x_prev;
 
-  if (norm(b - A*x_new) / norm(b) < EPSILON)
-    break;
-  end
+    for i = 1:MAX_ITERS
+        x_new = M * x_prev + r;
 
-  x_prev = x_new;
+        if (norm(b - A * x_new) / norm(b) < EPSILON)
+            break;
+        end
+
+        x_prev = x_new;
+    end
+
+    iters(k) = i;
 end
 
-toc
+figure;
 
-disp("Итераций выполнено: " + i);
-disp("Относительная ошибка: " + norm(x_new - x_target) / norm(x_target));
-disp("Абсолютная ошибка: " + norm(x_new - x_target));
+loglog(alphas, iters, 'o-', 'LineWidth', 2, 'MarkerSize', 8);
+
+grid on;
+
+xlabel('Коэф.');
+ylabel('Итерации');

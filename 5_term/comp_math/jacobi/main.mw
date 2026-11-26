@@ -103,10 +103,10 @@ EPSILON := 1e-8:
 
 randomize(20):
 
-x_target := RandomVector(N, generator=0.0 .. 1.0, datatype=float[8]):
+x_target := RandomVector(N, generator=0.0 .. 1.0):
 
-A := RandomMatrix(N, generator=0.0 .. 1.0, datatype=float[8]):
-row_sums := A . Vector(N, fill=1.0, datatype=float[8]):
+A := RandomMatrix(N, generator=0.0 .. 1.0):
+row_sums := A . Vector(N, fill=1.0):
 
 A := A + DiagonalMatrix(2.0 *~ row_sums):
 
@@ -120,7 +120,7 @@ D_inv := 1 /~ D:
 C := -DiagonalMatrix(D_inv) . B:
 r := D_inv *~ b:
 
-x_prev := Vector(N, fill=1.0, datatype=float[8]):</Font></Text-field>
+x_prev := Vector(N, fill=1.0):</Font></Text-field>
 </Input>
 </Group>
 <Group labelreference="L12" drawlabel="true" applyint="true" applyrational="true" applyexponent="false">
@@ -145,7 +145,7 @@ printf(&quot;\320\230\321\202\320\265\321\200\320\260\321\206\320\270\320\271 \3
 printf(&quot;\320\236\321\202\320\275\320\276\321\201\320\270\321\202\320\265\320\273\321\214\320\275\320\260\321\217 \320\276\321\210\320\270\320\261\320\272\320\260: %f\134n&quot;, Norm(x_new - x_target, 2) / Norm(x_target, 2)):
 printf(&quot;\320\220\320\261\321\201\320\276\320\273\321\216\321\202\320\275\320\260\321\217 \320\276\321\210\320\270\320\261\320\272\320\260: %f\134n&quot;, Norm(x_new - x_target, 2)):</Font></Text-field>
 </Input>
-<Output><Text-field style="Line Printed Output" layout="Line Printed Output"><Font encoding="UTF-8">\320\222\321\200\320\265\320\274\321\217: 0.002000 \321\201\320\265\320\272\321\203\320\275\320\264
+<Output><Text-field style="Line Printed Output" layout="Line Printed Output"><Font encoding="UTF-8">\320\222\321\200\320\265\320\274\321\217: 0.001000 \321\201\320\265\320\272\321\203\320\275\320\264
 \320\230\321\202\320\265\321\200\320\260\321\206\320\270\320\271 \320\262\321\213\320\277\320\276\320\273\320\275\320\265\320\275\320\276: 32
 \320\236\321\202\320\275\320\276\321\201\320\270\321\202\320\265\320\273\321\214\320\275\320\260\321\217 \320\276\321\210\320\270\320\261\320\272\320\260: 0.000000
 \320\220\320\261\321\201\320\276\320\273\321\216\321\202\320\275\320\260\321\217 \320\276\321\210\320\270\320\261\320\272\320\260: 0.000000
