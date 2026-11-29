@@ -1,5 +1,5 @@
-create table routes_copy
-as (select * from routes)
+create temporary table routes_copy (like routes including all);
+insert into routes_copy select * from routes;
 
 update routes_copy r
 set avg_cost_rub = round(1.35 * r.avg_cost_rub, 3)

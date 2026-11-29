@@ -18,10 +18,10 @@ select
     end as priority_label
 from orders
 where canceled_at is null
-  and (
-     cars_required between 20 and 30 or
-     cars_required in (70, 71)
-  )
+    and (
+        cars_required between 20 and 30 or
+        cars_required in (70, 71)
+    )
 order by
     case
         when must_do is true then 1

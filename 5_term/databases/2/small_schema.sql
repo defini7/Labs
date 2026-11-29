@@ -171,7 +171,7 @@ create table route_repairs (
     repair_id bigint generated always as identity primary key,
     route_id bigint not null,
     price_rub decimal(14,2),
-    person_ids TEXT[],
+    person_ids text[],
     start_period_number integer,
 
     constraint route_repairs_route_fk
