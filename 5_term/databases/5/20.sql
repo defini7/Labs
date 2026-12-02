@@ -21,4 +21,3 @@ select
 	count(*) filter (where r1.route_id is not null and r2.route_id is not null),
 	count(*) filter (where r1.route_id is null and r2.route_id is not null)
 from routes1 r1 full join routes2 r2 on r1.route_id = r2.route_id;
-
