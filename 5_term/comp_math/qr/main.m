@@ -35,6 +35,7 @@ end
 toc
 
 disp("||x - x_target|| = " + norm(x - x_target))
+disp("||x - x_target|| / ||x_target|| = " + norm(x - x_target) / norm(x_target))
 
 function [Q, R] = qr_householder(A, n)
     R = A;
