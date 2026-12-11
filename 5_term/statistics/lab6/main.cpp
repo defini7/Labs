@@ -16,6 +16,8 @@ static double LogGamma(double z)
     // выбирается на основе Re(z+g+0.5) > 0
     static constexpr double G = 7.0;
 
+    // Re(z+7.5) > 0 <-> Re(z) > -7.5, (z действительное > 0 -> Re(z) > 0)
+
     // коэффициенты для g=7, n=9
     // 9 штук будет достаточно для double
     static constexpr std::array<double, 9> P =
@@ -47,7 +49,6 @@ static double LogGamma(double z)
 
     double t = z + G + 0.5;
 
-    // логарифмированная формула Ланцоша
     return 0.5 * std::log(2.0 * M_PI) + (z + 0.5) * std::log(t) - t + std::log(x);
 }
 
@@ -68,51 +69,55 @@ private:
         // что позволяет достичь желаемой точности, так как
         // не надо заранее задавать, сколько членов нужно вычислить
 
+        // q_{ab}, q_{ap}, q_{am}
         double qab = a + b;
         double qap = a + 1.0;
         double qam = a - 1.0;
 
-        // для числителя
+        // C_0
         double c = 1.0;
 
-        // для знаменателя
+        // D_0
         double d = 1.0 - qab * x / qap;
         BOUND_IF_LOW(d);
 
         d = 1.0 / d;
 
-        // текущее приближение дроби
+        // h_0 - начальное приближение
         double h = d;
 
         for (int m = 1; m <= MAX_ITER; ++m)
         {
             int m2 = 2 * m;
 
-            // вычисляем числитель и знаменатель для m-го члена
+            // d_m, m=2n-1
             double aa = m * (b - m) * x / ((qam + m2) * (a + m2));
 
+            // D_m
             d = 1.0 + aa * d;
             BOUND_IF_LOW(d);
 
+            // C_m
             c = 1.0 + aa / c;
             BOUND_IF_LOW(c);
 
             d = 1.0 / d;
             h *= d * c;
 
-            // вычисляем числитель и знаменатель для (m+1)-го члена
+            // d_m, m=2n
             aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
 
             d = 1.0 + aa * d;
             BOUND_IF_LOW(d);
-
+            
+            // C_m
             c = 1.0 + aa / c;
             BOUND_IF_LOW(c);
 
             d = 1.0 / d;
-
-            // c_n * d_n
             double delta = d * c;
+
+            // h_m
             h *= delta;
 
             // проверяем сходимость
@@ -254,7 +259,7 @@ void TestSymmetry()
     BetaDistribution first(2.0, 5.0);
     BetaDistribution second(5.0, 2.0);
 
-    for (double x : {0.1, 0.2, 0.4, 0.5, 0.8, 0.9})
+    for (double x : { 0.1, 0.2, 0.4, 0.5, 0.8, 0.9 })
     {
         double lhs = first.CDF(x);
         double rhs = 1.0 - second.CDF(1.0 - x);
@@ -287,4 +292,3 @@ int main()
 
     return 0;
 }
-
