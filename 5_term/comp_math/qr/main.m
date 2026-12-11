@@ -37,6 +37,29 @@ toc
 disp("||x - x_target|| = " + norm(x - x_target))
 disp("||x - x_target|| / ||x_target|| = " + norm(x - x_target) / norm(x_target))
 
+% H'RH
+NU = 100;
+
+U = triu(rand(NU) * M);
+U = U + diag(sum(U, 2));
+
+u = rand(NU, 1);
+u = u / norm(u);
+
+H = eye(NU) - 2 * (u * u');
+
+HUH = H' * U * H;
+
+lambda_U = diag(U);
+lambda_HUH = real(eig(HUH));
+
+lambda_U = sort(lambda_U, "descend");
+lambda_HUH = sort(lambda_HUH, "descend");
+
+diff = lambda_U - lambda_HUH;
+
+disp(norm(diff))
+
 function [Q, R] = qr_householder(A, n)
     R = A;
     Q = eye(n);
