@@ -5,9 +5,13 @@
 #include <cassert>
 #include <limits>
 #include <print>
+#include <fstream>
+#include <iomanip>
+#include <random>
+#include <string>
 
-constexpr int MAX_ITER = 67;
-constexpr double EPS = std::numeric_limits<double>::epsilon() * 10.0;
+constexpr int MAX_ITER = 1000;
+constexpr double EPS = std::numeric_limits<double>::epsilon() * 100.0;
 constexpr double FPMIN = std::numeric_limits<double>::min();
 
 constexpr double STIRLING_THRESHOLD = 10.0;
@@ -214,6 +218,22 @@ public:
     }
 };
 
+void save_cdf(const BetaDistribution& dist, const std::string& path, int points = 1001)
+{
+    std::ofstream out(path);
+    if (!out)
+        throw std::runtime_error("Cannot open file: " + path);
+
+    out << std::setprecision(17);
+    out << "x,cdf\n";
+
+    for (int i = 0; i < points; ++i)
+    {
+        double x = static_cast<double>(i) / (points - 1);
+        out << x << ',' << dist.cdf(x) << '\n';
+    }
+}
+
 // Проверка на равномерное распределение: Uniform(0, 1) = Beta(1, 1)
 void test_uniform()
 {
@@ -317,6 +337,11 @@ int main()
     test_stirling_continuity();
 
     std::println("All tests passed!");
+
+    BetaDistribution dist(0.2, 0.5);
+    //BetaDistribution dist(2000, 5000);
+    save_cdf(dist, "cdf.csv");
+    std::println("Saved cdf.csv");
 
     return 0;
 }
